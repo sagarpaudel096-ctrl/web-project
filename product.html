@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Entry</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" type="text/css" href="product.css">
+</head>
+<body>
+    <h1>Product Entry System</h1>
+
+    <!-- Form to input product details -->
+    <form id="productForm">
+        <label for="pname">Product Name:</label>
+        <input type="text" id="pname" required>
+
+        <label for="pprice">Product Price:</label>
+        <input type="number" id="pprice" required>
+
+        <button type="submit">Add Product</button>
+    </form>
+
+    <!-- Display area -->
+    <div id="productDisplay"></div>
+    <div id="currentDate"></div>
+
+    <script>
+        // Array to store products
+        let products = [];
+
+        // Handle form submission
+        document.getElementById("productForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Get values
+            let name = document.getElementById("pname").value;
+            let price = parseFloat(document.getElementById("pprice").value);
+
+            // Add product to array
+            products.push({name: name, price: price});
+
+            // Clear form
+            document.getElementById("pname").value = "";
+            document.getElementById("pprice").value = "";
+
+            // Update display
+            displayProducts();
+        });
+
+        // Function to display products and total
+        function displayProducts() {
+            let output = "<table border='1' cellpadding='10'><tr><th>Product</th><th>Price</th></tr>";
+            let total = 0;
+
+            for(let i = 0; i < products.length; i++) {
+                output += "<tr><td>" + products[i].name + "</td><td>$" + products[i].price + "</td></tr>";
+                total += products[i].price;
+            }
+
+            // Add total row at the end
+            output += "<tr><td><strong>Total</strong></td><td><strong>$" + total + "</strong></td></tr>";
+            output += "</table>";
+
+            document.getElementById("productDisplay").innerHTML = output;
+
+            // Show current date
+            let today = new Date();
+            document.getElementById("currentDate").innerHTML = "<p>Current Date: " + today.toDateString() + "</p>";
+        }
+    </script>
+</body>
+</html>

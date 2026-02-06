@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My CV Style Web Page</title>
+    <link rel="stylesheet" type="text/css" href="body.css">
+    <style>
+        /* Internal CSS for text formatting */
+        p {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            color: #333;
+        }
+        ul, ol {
+            margin-left: 20px;
+        }
+        .container {
+            display: flex;
+            align-items: flex-start;
+            animation: fadeIn 2s ease-in; /* fade-in animation */
+        }
+        .content {
+            flex: 2;
+            margin-right: 20px;
+        }
+        .photo {
+            flex: 1;
+        }
+        .photo img {
+            width: 200px;
+            border-radius: 8px;
+            transition: transform 0.5s; /* smooth hover effect */
+        }
+        .photo img:hover {
+            transform: scale(1.1); /* zoom on hover */
+        }
+        h1 {
+            animation: colorChange 5s infinite alternate; /* heading animation */
+        }
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table tr:hover {
+            background-color: #f0f8ff; /* highlight row on hover */
+            transition: background-color 0.3s;
+        }
+
+        /* Keyframes for animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes colorChange {
+            from { color: blue; }
+            to { color: darkred; }
+        }
+    </style>
+</head>
+<body style="margin: 20px;">
+
+    <div class="container">
+        <!-- Left side: content -->
+        <div class="content">
+            <h1>Sagar Sharma Paudel</h1>
+
+            <p>Hello! I am Sagar, a student of Bachloer of Information communication Techlonogy Education. I enjoy coding, learning new skills, and exploring creative ideas.</p>
+
+            <h2>My Hobbies</h2>
+            <ol>
+                <li>Reading</li>
+                <li>Coding</li>
+                <li>Traveling</li>
+            </ol>
+
+            <h2>My Skills</h2>
+            <ul>
+                <li>HTML & CSS</li>
+                <li>JavaScript</li>
+                <li>Problem Solving</li>
+            </ul>
+
+            <h2>Favorite Website</h2>
+            <a href="https://www.wikipedia.org" target="_blank">Visit Wikipedia</a>
+
+            <h2>My Education</h2>
+            <table border="1" cellpadding="10">
+                <tr>
+                    <th>Education Level</th>
+                    <th>Institution Name</th>
+                    <th>Year</th>
+                </tr>
+                <tr>
+                    <td>School</td>
+                    <td>Sharada Secondary School</td>
+                    <td>2018</td>
+                </tr>
+                <tr>
+                    <td>+2</td>
+                    <td>Aroma English Secondary College</td>
+                    <td>2020</td>
+                </tr>
+                <tr>
+                    <td>Bachelor (BICTE)</td>
+                    <td>Birendra Multiple Campus</td>
+                    <td>Running</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Right side: photo -->
+        <div class="photo">
+            <img src="anime.jpg" alt="My Photo">
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Alert when page loads
+        alert("Welcome to my webpage!");
+
+        // Show current date and time
+        document.write("<p>Current Date and Time: " + new Date() + "</p>");
+    </script>
+</body>
+</html>

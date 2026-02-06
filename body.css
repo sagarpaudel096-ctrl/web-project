@@ -1,0 +1,15 @@
+body {
+    background-color: #f0f8ff;
+    font-family: Verdana, sans-serif;
+    line-height: 1.6;
+}
+h2 {
+    color: darkgreen;
+}
+table {
+    width: 60%;
+    border-collapse: collapse;
+}
+th {
+    background-color: #ddd;
+}

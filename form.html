@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" type="text/css" href="form.css">
+    <style>
+        /* Internal CSS for form design */
+        form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .gender-options {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: darkblue;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: navy;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="text-align:center; color:green;">Course Registration Form</h1>
+
+    <form id="registrationForm">
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname">
+        <span id="nameError" class="error"></span>
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email">
+        <span id="emailError" class="error"></span>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+        <span id="passwordError" class="error"></span>
+
+        <label>Gender:</label>
+        <div class="gender-options">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </div>
+        <span id="genderError" class="error"></span>
+
+        <label for="course">Course Selection:</label>
+        <select id="course" name="course">
+            <option value="">--Select Course--</option>
+            <option value="Web Technology">BICTE</option>
+            <option value="Database">BCA</option>
+            <option value="Networking">BBS</option>
+        </select>
+        <span id="courseError" class="error"></span>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // JavaScript validation
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // stop form submission
+
+            let valid = true;
+
+            // Full Name validation
+            let fullname = document.getElementById("fullname").value;
+            if(fullname === "") {
+                document.getElementById("nameError").innerText = "Full Name is required.";
+                valid = false;
+            } else {
+                document.getElementById("nameError").innerText = "";
+            }
+
+            // Email validation
+            let email = document.getElementById("email").value;
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if(email === "") {
+                document.getElementById("emailError").innerText = "Email is required.";
+                valid = false;
+            } else if(!email.match(emailPattern)) {
+                document.getElementById("emailError").innerText = "Invalid email format.";
+                valid = false;
+            } else {
+                document.getElementById("emailError").innerText = "";
+            }
+
+            // Password validation
+            let password = document.getElementById("password").value;
+            if(password.length < 6) {
+                document.getElementById("passwordError").innerText = "Password must be at least 6 characters.";
+                valid = false;
+            } else {
+                document.getElementById("passwordError").innerText = "";
+            }
+
+            // Gender validation
+            let gender = document.querySelector('input[name="gender"]:checked');
+            if(!gender) {
+                document.getElementById("genderError").innerText = "Please select your gender.";
+                valid = false;
+            } else {
+                document.getElementById("genderError").innerText = "";
+            }
+
+            // Course validation
+            let course = document.getElementById("course").value;
+            if(course === "") {
+                document.getElementById("courseError").innerText = "Please select a course.";
+                valid = false;
+            } else {
+                document.getElementById("courseError").innerText = "";
+            }
+
+            // If all validations pass
+            if(valid) {
+                alert("Form submitted successfully!");
+            }
+        });
+    </script>
+</body>
+</html>
